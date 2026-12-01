@@ -11,6 +11,9 @@ public interface ClientCardAggregate {
     /* Every card currently visible on screen, both players' sides. */
     ClientCardIterator createAllCardsIterator();
 
-    /* Only the viewer's own cards: hand, own front row, own back row, own graveyard. */
-    ClientCardIterator createOwnCardsIterator();
+    /* Only cards currently held in hand. */
+    ClientCardIterator createHandCardsIterator();
+
+    /* Only cards placed on the board (front and back field zones). */
+    ClientCardIterator createBoardCardsIterator();
 }

@@ -820,8 +820,13 @@ public class BoardPanel extends UiColleague implements ClientCardAggregate {
     }
 
     @Override
-    public ClientCardIterator createOwnCardsIterator() {
-        return new OwnCardsIterator(ownHand, ownFront, ownBack, ownGraveyardTop);
+    public ClientCardIterator createHandCardsIterator() {
+        return new HandCardsIterator(ownHand, opponentHandShown);
+    }
+
+    @Override
+    public ClientCardIterator createBoardCardsIterator() {
+        return new BoardCardsIterator(ownFront, ownBack, opponentFront, opponentBackShown);
     }
 
     /* Draws a ring around this card wherever it is on the board (null clears it). */

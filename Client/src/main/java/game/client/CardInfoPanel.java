@@ -2,7 +2,7 @@ package game.client;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -33,8 +33,25 @@ public class CardInfoPanel extends UiColleague {
 
     private ClientCard currentCard;
 
+    public enum BrowseMode {
+        ALL("All visible cards"),
+        HAND("Hand cards only"),
+        BOARD("Board cards only");
+
+        private final String label;
+
+        BrowseMode(String label) {
+            this.label = label;
+        }
+
+        @Override
+        public String toString() {
+            return label;
+        }
+    }
+
     private final JLabel positionLabel = new JLabel(" ", SwingConstants.CENTER);
-    private final JCheckBox ownCardsOnlyBox = new JCheckBox("My cards only");
+    private final JComboBox<BrowseMode> browseModeBox = new JComboBox<>(BrowseMode.values());
 
     /*
      * Prev / Next buttons for the Iterator pattern. The panel itself doesn't
@@ -56,8 +73,8 @@ public class CardInfoPanel extends UiColleague {
                 mediator.notify(this, UiEvent.NEXT_CARD, null);
             }
         });
-        ownCardsOnlyBox.setOpaque(false);
-        ownCardsOnlyBox.setHorizontalAlignment(SwingConstants.CENTER);
+        browseModeBox.setFont(new Font("Arial", Font.PLAIN, 12));
+        browseModeBox.addActionListener(e -> setPositionText(""));
         positionLabel.setFont(new Font("Arial", Font.PLAIN, 12));
 
         JPanel buttons = new JPanel(new BorderLayout(4, 0));
@@ -66,15 +83,16 @@ public class CardInfoPanel extends UiColleague {
         buttons.add(positionLabel, BorderLayout.CENTER);
         buttons.add(nextButton, BorderLayout.EAST);
 
-        JPanel row = new JPanel(new BorderLayout(0, 2));
+        JPanel row = new JPanel(new BorderLayout(0, 4));
         row.setOpaque(false);
         row.add(buttons, BorderLayout.NORTH);
-        row.add(ownCardsOnlyBox, BorderLayout.SOUTH);
+        row.add(browseModeBox, BorderLayout.SOUTH);
         return row;
     }
 
-    public boolean isOwnCardsOnly() {
-        return ownCardsOnlyBox.isSelected();
+    public BrowseMode getBrowseMode() {
+        BrowseMode selected = (BrowseMode) browseModeBox.getSelectedItem();
+        return selected != null ? selected : BrowseMode.ALL;
     }
 
     /* e.g. "3 / 12"; an empty string hides it. */

@@ -51,9 +51,11 @@ public class GameUiMediator implements UiMediator {
      * The mediator never sees the board's internal hand/row/graveyard fields.
      */
     private void browse(boolean forward) {
-        ClientCardIterator iterator = info.isOwnCardsOnly()
-                ? board.createOwnCardsIterator()
-                : board.createAllCardsIterator();
+        ClientCardIterator iterator = switch (info.getBrowseMode()) {
+            case ALL -> board.createAllCardsIterator();
+            case HAND -> board.createHandCardsIterator();
+            case BOARD -> board.createBoardCardsIterator();
+        };
 
         if (iterator.isEmpty()) {
             status.setHint("There are no cards to browse.");
